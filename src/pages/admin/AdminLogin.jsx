@@ -61,20 +61,24 @@ function AdminLogin() {
         <form onSubmit={handleLogin}>
 
           <input
-            type="text"
-            placeholder="Enter Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
+  id="username"
+  name="username"
+  type="text"
+  placeholder="Enter Username"
+  value={username}
+  onChange={(e) => setUsername(e.target.value)}
+  required
+/>
 
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+       <input
+  id="password"
+  name="password"
+  type="password"
+  placeholder="Enter Password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  required
+/>
 
           {error && (
             <p className="admin-error">{error}</p>
