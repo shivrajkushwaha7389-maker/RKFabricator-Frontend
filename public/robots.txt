@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://rk-user-frontend-production.up.railway.app/sitemap.xml
