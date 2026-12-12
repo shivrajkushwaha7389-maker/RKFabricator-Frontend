@@ -19,38 +19,48 @@ function AdminLogin() {
     setError("");
     setLoading(true);
 
- try {
-  const response = await fetch(`${API}/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    credentials: "include",
-    body: JSON.stringify({
-      username,
-      password
-    })
-  });
+    try {
+      // Step 1: Admin Login
+      const response = await fetch(`${API}/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          username,
+          password
+        })
+      });
 
       const data = await response.json();
-if (response.ok) {
-  const checkResponse = await fetch(`${API}/check-session`, {
-    method: "GET",
-    credentials: "include"
-  });
 
-  if (checkResponse.ok) {
-    sessionStorage.setItem("adminLoggedIn", "true");
-    navigate("/admin/dashboard");
-  } else {
-    setError("Login successful, but session could not be verified.");
-  }
-} else {
-  setError(data.message || "Invalid Username or Password!");
-}
+      if (!response.ok) {
+        setError(data.message || "Invalid Username or Password!");
+        return;
+      }
 
-    } catch (err) {
-      setError("We're unable to sign you in right now. Please try again in a moment.");
+      // Step 2: Verify Backend Session
+      const checkResponse = await fetch(`${API}/check-session`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store"
+      });
+
+      const sessionData = await checkResponse.json();
+
+      if (checkResponse.ok && sessionData.authenticated === true) {
+        sessionStorage.setItem("adminLoggedIn", "true");
+        navigate("/admin/dashboard", { replace: true });
+      } else {
+        setError(
+          "Login successful, but backend session is not active. Please check browser cookies."
+        );
+      }
+
+    } catch (error) {
+      console.error("Admin login error:", error);
+      setError("Unable to connect to server. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -67,24 +77,24 @@ if (response.ok) {
         <form onSubmit={handleLogin}>
 
           <input
-  id="username"
-  name="username"
-  type="text"
-  placeholder="Enter Username"
-  value={username}
-  onChange={(e) => setUsername(e.target.value)}
-  required
-/>
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
 
-       <input
-  id="password"
-  name="password"
-  type="password"
-  placeholder="Enter Password"
-  value={password}
-  onChange={(e) => setPassword(e.target.value)}
-  required
-/>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
           {error && (
             <p className="admin-error">{error}</p>
@@ -98,6 +108,7 @@ if (response.ok) {
 
         <button
           className="back-home"
+          type="button"
           onClick={() => navigate("/")}
         >
           Back to Website

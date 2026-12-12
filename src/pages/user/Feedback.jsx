@@ -2,7 +2,10 @@
 import { useState, useEffect } from "react";
 import "../../styles/Feedback.css";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/admin/feedback`;
+const BASE_URL = import.meta.env.VITE_API_URL;
+
+const PUBLIC_API = `${BASE_URL}/api/feedback/approved`;
+const SUBMIT_API = `${BASE_URL}/api/admin/feedback/submit`;
 
 function Feedback() {
   const [form, setForm] = useState({
@@ -15,17 +18,30 @@ function Feedback() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [reviewsLoading, setReviewsLoading] = useState(true);
 
+  // Load only approved reviews
   const loadReviews = async () => {
     try {
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error("Unable to load reviews");
+      setReviewsLoading(true);
+
+      const response = await fetch(PUBLIC_API, {
+        method: "GET",
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to load reviews");
+      }
 
       const data = await response.json();
 
-      setReviews(data.filter(item => item.isApproved === true));
+      setReviews(Array.isArray(data) ? data : []);
+
     } catch (err) {
       console.error("Review loading error:", err);
+    } finally {
+      setReviewsLoading(false);
     }
   };
 
@@ -34,17 +50,22 @@ function Feedback() {
   }, []);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
   };
 
+  // Submit new feedback
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setLoading(true);
     setError("");
     setSubmitted(false);
 
     try {
-      const response = await fetch(`${API_URL}/submit`, {
+      const response = await fetch(SUBMIT_API, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -61,8 +82,15 @@ function Feedback() {
       }
 
       setSubmitted(true);
-      setForm({ name: "", rating: "5", message: "" });
+
+      setForm({
+        name: "",
+        rating: "5",
+        message: ""
+      });
+
     } catch (err) {
+      console.error("Feedback submission error:", err);
       setError("Feedback Not Submitted. Please try again.");
     } finally {
       setLoading(false);
@@ -107,12 +135,15 @@ function Feedback() {
             </div>
           )}
 
-          {error && <div className="feedback-error">{error}</div>}
+          {error && (
+            <div className="feedback-error">{error}</div>
+          )}
 
           <h2>Give Your Feedback</h2>
 
           <form onSubmit={handleSubmit}>
             <label>Full Name</label>
+
             <input
               type="text"
               name="name"
@@ -123,6 +154,7 @@ function Feedback() {
             />
 
             <label>Your Rating</label>
+
             <select
               name="rating"
               value={form.rating}
@@ -136,6 +168,7 @@ function Feedback() {
             </select>
 
             <label>Your Feedback</label>
+
             <textarea
               name="message"
               placeholder="Write your experience or suggestions..."
@@ -156,23 +189,28 @@ function Feedback() {
       {/* APPROVED CUSTOMER REVIEWS */}
 
       <section className="customer-reviews">
+
         <div className="reviews-heading">
           <span>TESTIMONIALS</span>
           <h2>What Our Customers Say</h2>
           <p>Real experiences shared by our customers.</p>
         </div>
 
-        {reviews.length === 0 ? (
+        {reviewsLoading ? (
+          <p className="no-reviews">Loading reviews...</p>
+        ) : reviews.length === 0 ? (
           <p className="no-reviews">
             No customer reviews available yet.
           </p>
         ) : (
           <div className="reviews-grid">
-            {reviews.map(review => (
+
+            {reviews.map((review) => (
               <div className="review-card" key={review.id}>
+
                 <div className="review-stars">
-                  {"★".repeat(review.rating)}
-                  {"☆".repeat(5 - review.rating)}
+                  {"★".repeat(review.rating || 0)}
+                  {"☆".repeat(5 - (review.rating || 0))}
                 </div>
 
                 <p className="review-comment">
@@ -183,12 +221,16 @@ function Feedback() {
                   <div className="review-avatar">
                     {review.customerName?.charAt(0).toUpperCase()}
                   </div>
+
                   <h3>{review.customerName}</h3>
                 </div>
+
               </div>
             ))}
+
           </div>
         )}
+
       </section>
 
     </div>
