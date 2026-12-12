@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/Projects.css";
+const BACKEND_URL = import.meta.env.VITE_API_URL;
 
-const API = "http://localhost:8080/api/admin/projects";
-const IMAGE_URL = "http://localhost:8080";
+const API = `${BACKEND_URL}/api/admin/projects`;
+const IMAGE_URL = BACKEND_URL;
 
 function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");

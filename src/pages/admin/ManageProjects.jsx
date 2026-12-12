@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import "../../styles/AdminDashboard.css";
 import "../../styles/ManageProjects.css";
 
-const API = "http://localhost:8080/api/admin/projects";
+const API = `${import.meta.env.VITE_API_URL}/api/admin/projects`;
 
 function ManageProjects() {
   const [projects, setProjects] = useState([]);

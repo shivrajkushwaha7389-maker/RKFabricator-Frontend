@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../styles/AdminLogin.css";
 
-const API = "http://localhost:8080/api/admin";
+const API = `${import.meta.env.VITE_API_URL}/api/admin`;
 
 function AdminLogin() {
   const [username, setUsername] = useState("");

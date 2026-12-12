@@ -9,7 +9,7 @@ function ManageFeedback() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API = "http://localhost:8080/api/admin/feedback";
+const API = `${import.meta.env.VITE_API_URL}/api/admin/feedback`;
 
   const fetchFeedbacks = async () => {
     try {

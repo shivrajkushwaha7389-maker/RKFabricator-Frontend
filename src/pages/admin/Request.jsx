@@ -9,7 +9,7 @@ function ManageRequests() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const API = "http://localhost:8080/api/inquiries";
+  const API = `${import.meta.env.VITE_API_URL}/api/inquiries`;
 
   const fetchRequests = async () => {
     try {

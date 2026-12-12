@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import "../../styles/Feedback.css";
 
-const API_URL = "http://localhost:8080/api/admin/feedback";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/admin/feedback`;
 
 function Feedback() {
   const [form, setForm] = useState({
