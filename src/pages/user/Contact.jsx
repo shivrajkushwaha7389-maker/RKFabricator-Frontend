@@ -49,8 +49,8 @@ function Contact() {
     };
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/inquiries",
+const response = await fetch(
+  "https://rk-backend-production.up.railway.app/api/inquiries",
         {
           method: "POST",
           headers: {
@@ -80,7 +80,7 @@ function Contact() {
     } catch (err) {
       console.error("Enquiry Error:", err);
       setError(
-        "Unable to submit enquiry. Please check your backend connection and try again."
+        "Unable to submit enquiry."
       );
     } finally {
       setLoading(false);

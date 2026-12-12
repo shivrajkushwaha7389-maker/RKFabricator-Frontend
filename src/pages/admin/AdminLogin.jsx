@@ -33,15 +33,21 @@ function AdminLogin() {
   });
 
       const data = await response.json();
+if (response.ok) {
+  const checkResponse = await fetch(`${API}/check-session`, {
+    method: "GET",
+    credentials: "include"
+  });
 
-      if (response.ok) {
-        // Temporary frontend flag only.
-        // Replace with authenticated session after backend security setup.
-        sessionStorage.setItem("adminLoggedIn", "true");
-        navigate("/admin/dashboard");
-      } else {
-        setError(data.message || "Invalid Username or Password!");
-      }
+  if (checkResponse.ok) {
+    sessionStorage.setItem("adminLoggedIn", "true");
+    navigate("/admin/dashboard");
+  } else {
+    setError("Login successful, but session could not be verified.");
+  }
+} else {
+  setError(data.message || "Invalid Username or Password!");
+}
 
     } catch (err) {
       setError("We're unable to sign you in right now. Please try again in a moment.");
