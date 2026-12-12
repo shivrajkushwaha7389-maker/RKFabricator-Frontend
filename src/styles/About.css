@@ -1,0 +1,291 @@
+
+.about-page {
+  background: #f5f7fa;
+  color: #202b3c;
+  width: 100%;
+}
+
+/* Hero */
+.about-hero {
+  background: linear-gradient(120deg, #141e30, #243b55);
+  text-align: center;
+  padding: 75px 20px;
+  color: white;
+}
+
+.about-hero h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.about-hero p {
+  color: #dce4ef;
+  font-size: 17px;
+}
+
+/* Common */
+.about-tag {
+  color: #e88b2a;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.about-intro,
+.head-section {
+  max-width: 1150px;
+  margin: 75px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-intro-image img,
+.head-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.about-intro-content h2,
+.head-content h2 {
+  font-size: 32px;
+  color: #172b46;
+  margin: 15px 0;
+  line-height: 1.3;
+}
+
+.about-intro-content p,
+.head-content p {
+  color: #687586;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+.experience-box {
+  display: inline-block;
+  background: #fff0df;
+  padding: 15px 28px;
+  border-left: 4px solid #e88b2a;
+  margin: 12px 0 22px;
+  border-radius: 5px;
+}
+
+.experience-box h3 {
+  color: #e88b2a;
+  font-size: 35px;
+}
+
+.experience-box p {
+  margin: 0;
+  font-weight: 600;
+  color: #26364b;
+}
+
+.about-btn {
+  display: inline-block;
+  background: #e88b2a;
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-btn:hover {
+  background: #cf7418;
+  transform: translateY(-2px);
+}
+
+/* Head */
+.head-section {
+  background: white;
+  padding: 45px;
+  border-radius: 12px;
+}
+
+.head-image img {
+  height: 400px;
+}
+
+/* Work */
+.about-work {
+  max-width: 1150px;
+  margin: 75px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.about-work-heading h2 {
+  font-size: 32px;
+  color: #172b46;
+  margin: 12px 0;
+}
+
+.about-work-heading p {
+  color: #687586;
+  margin-bottom: 30px;
+}
+
+.about-work-image img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Why Choose Us */
+.about-why {
+  background: #172b46;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.about-why h2 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.about-why-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.about-why-card {
+  background: white;
+  padding: 28px 18px;
+  border-radius: 10px;
+}
+
+.about-why-card span {
+  font-size: 35px;
+}
+
+.about-why-card h3 {
+  color: #172b46;
+  margin: 15px 0 10px;
+  font-size: 18px;
+}
+
+.about-why-card p {
+  color: #687586;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .about-intro,
+  .head-section {
+    gap: 30px;
+  }
+
+  .about-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero {
+    padding: 55px 15px;
+  }
+
+  .about-hero h1 {
+    font-size: 32px;
+  }
+
+  .about-intro,
+  .head-section {
+    grid-template-columns: 1fr;
+    margin: 40px auto;
+    padding: 0 18px;
+    gap: 25px;
+  }
+
+  .about-intro-image img,
+  .head-image img {
+    height: 300px;
+  }
+
+  .head-section {
+    padding: 22px;
+  }
+
+  .about-intro-content h2,
+  .head-content h2,
+  .about-work-heading h2 {
+    font-size: 26px;
+  }
+
+  .about-work {
+    margin: 45px auto;
+    padding: 0 18px;
+  }
+
+  .about-work-image img {
+    max-height: 300px;
+  }
+
+  .about-why {
+    padding: 45px 18px;
+  }
+
+  .about-why h2 {
+    font-size: 26px;
+  }
+
+  .about-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.head-image {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 15px;
+}
+
+.head-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: contain;
+  object-position: center top;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.head-image h3 {
+  margin-top: 15px;
+  font-size: 24px;
+  color: #172554;
+  font-weight: 700;
+}
+
+.head-image p {
+  margin-top: 5px;
+  color: #666;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .head-image {
+    max-width: 100%;
+  }
+
+  .head-image img {
+    height: 350px;
+  }
+}

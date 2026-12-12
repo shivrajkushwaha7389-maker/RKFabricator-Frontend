@@ -1,0 +1,253 @@
+
+.admin-profile-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f3f5f9;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Heading */
+
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.profile-subtitle {
+  color: #e89518;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+  color: #172b4d;
+  font-size: 32px;
+  margin: 7px 0;
+}
+
+.profile-heading p {
+  color: #7b8494;
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-status {
+  background: #e8f8ee;
+  color: #18834a;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  background: #20ad62;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+/* Main Card */
+
+.profile-main-card {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  max-width: 1150px;
+  min-height: 530px;
+  margin: 0 auto;
+  box-shadow: 0 12px 40px rgba(22, 40, 70, 0.08);
+  border: 1px solid #e9edf3;
+}
+
+/* Left Profile */
+
+.profile-left {
+  background: linear-gradient(150deg, #142b49, #203e61);
+  padding: 45px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.profile-image-frame {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 7px;
+  border: 3px solid #f39c12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.admin-profile-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+.profile-left h2 {
+  font-size: 22px;
+  margin: 25px 0 7px;
+  font-weight: 700;
+}
+
+.profile-designation {
+  color: #f5ad38;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profile-divider {
+  width: 65px;
+  height: 3px;
+  background: #f39c12;
+  margin: 25px 0;
+  border-radius: 5px;
+}
+
+.profile-company {
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Right Information */
+
+.profile-right {
+  padding: 55px 45px;
+}
+
+.profile-info-heading {
+  border-bottom: 1px solid #edf0f4;
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+}
+
+.profile-info-heading h2 {
+  color: #172b4d;
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+
+.profile-info-heading p {
+  color: #87909e;
+  font-size: 14px;
+  margin: 0;
+}
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.profile-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f8f9fb;
+  border: 1px solid #edf0f4;
+  padding: 19px 15px;
+  border-radius: 12px;
+  transition: 0.25s;
+  min-width: 0;
+}
+
+.profile-info-item:hover {
+  transform: translateY(-3px);
+  border-color: #f0b34e;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.info-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0d9;
+  border-radius: 11px;
+  font-size: 20px;
+}
+
+.profile-info-item small {
+  color: #8993a2;
+  font-size: 12px;
+}
+
+.profile-info-item h3 {
+  color: #26374f;
+  font-size: 14px;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .profile-main-card {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-left {
+    padding: 40px 20px;
+  }
+
+  .profile-right {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-profile-page {
+    padding: 20px 12px;
+  }
+
+  .profile-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-heading h1 {
+    font-size: 26px;
+  }
+
+  .profile-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .profile-image-frame {
+    width: 180px;
+    height: 180px;
+  }
+}

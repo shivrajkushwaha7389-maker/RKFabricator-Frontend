@@ -1,0 +1,66 @@
+
+.footer {
+  background: #101820;
+  color: white;
+  padding: 55px 6% 0;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  padding-bottom: 40px;
+}
+
+.footer h2 {
+  color: #f39c12;
+  margin-bottom: 15px;
+}
+
+.footer h3 {
+  color: #f39c12;
+  margin-bottom: 18px;
+}
+
+.footer p,
+.footer a {
+  display: block;
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.footer a:hover {
+  color: #f39c12;
+}
+
+.footer-bottom {
+  border-top: 1px solid #39434c;
+  text-align: center;
+  padding: 20px 0;
+  color: #cccccc;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+.footer a[href^="tel:"],
+.footer a[href^="mailto:"] {
+  color: #cccccc;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer a[href^="tel:"]:hover,
+.footer a[href^="mailto:"]:hover {
+  color: #f39c12;
+}

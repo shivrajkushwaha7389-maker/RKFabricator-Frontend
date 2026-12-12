@@ -1,0 +1,258 @@
+
+.request-admin-main {
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.request-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.request-topbar h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: #142536;
+  overflow-wrap: anywhere;
+}
+
+.request-topbar p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.request-refresh-btn {
+  border: none;
+  background: #e58b16;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.request-refresh-btn:hover {
+  background: #c8750c;
+}
+
+.request-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.request-summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  max-width: 330px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 20px rgba(15, 35, 55, 0.06);
+}
+
+.request-summary-card span {
+  display: block;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.request-summary-card h2 {
+  color: #142536;
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 8px 0 0;
+}
+
+.request-summary-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #fff3df;
+  border-radius: 12px;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.request-content-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(15, 35, 55, 0.06);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.request-section-heading {
+  margin-bottom: 22px;
+}
+
+.request-section-heading h2 {
+  color: #142536;
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.request-section-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.request-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+}
+
+.request-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.request-table th {
+  background: #142536;
+  color: white;
+  padding: 16px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.request-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f4;
+  color: #455468;
+  font-size: 13px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.request-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.request-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.request-customer {
+  color: #142536 !important;
+  font-weight: 700;
+}
+
+.request-message-cell {
+  min-width: 180px;
+  max-width: 250px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.status-select {
+  width: 130px;
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  background: white;
+  color: #243447;
+  font-size: 12px;
+  outline: none;
+}
+
+.status-select:focus {
+  border-color: #e58b16;
+}
+
+.delete-request-btn {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-request-btn:hover {
+  background: #b91c1c;
+  color: white;
+}
+
+.request-message {
+  text-align: center;
+  padding: 40px 15px;
+  color: #718096;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.request-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 15px;
+  border-radius: 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .request-topbar {
+    align-items: flex-start;
+  }
+
+  .request-summary-card {
+    max-width: 100%;
+  }
+
+  .request-content-card {
+    padding: 18px 12px;
+  }
+
+  .request-section-heading {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .request-topbar {
+    flex-direction: column;
+  }
+
+  .request-refresh-btn {
+    width: 100%;
+  }
+
+  .request-summary-card {
+    padding: 20px;
+  }
+
+  .request-section-heading h2 {
+    font-size: 19px;
+  }
+}
