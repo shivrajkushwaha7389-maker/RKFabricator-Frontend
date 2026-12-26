@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import "../../styles/AdminDashboard.css";
 import "../../styles/ManageProjects.css";
 
-const API = `${import.meta.env.VITE_API_URL}/api/admin/projects`;
+const BACKEND_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API = `${BACKEND_URL}/api/admin/projects`;
 
 function ManageProjects() {
   const [projects, setProjects] = useState([]);
@@ -29,6 +30,17 @@ function ManageProjects() {
   const [form, setForm] = useState(initialForm);
   const [images, setImages] = useState([]);
 
+  // GET PROJECT IMAGE URL
+  const getImageUrl = (path) => {
+    if (!path) return "";
+
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+      return path.replace("http://localhost:8080", BACKEND_URL);
+    }
+
+    return `${BACKEND_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+  };
+
   // LOAD ALL PROJECTS
   const loadProjects = async () => {
     try {
@@ -44,7 +56,6 @@ function ManageProjects() {
       }
 
       const data = await response.json();
-
       setProjects(Array.isArray(data) ? data : []);
 
     } catch (error) {
@@ -221,21 +232,13 @@ function ManageProjects() {
       <aside className="admin-sidebar">
         <h2>RK FABRICATOR</h2>
 
-        <Link to="/admin/profile">
-          Profile
-        </Link>
+        <Link to="/admin/profile">Profile</Link>
 
-        <Link to="/admin/dashboard">
-          Dashboard
-        </Link>
+        <Link to="/admin/dashboard">Dashboard</Link>
 
-        <Link to="/admin/requests">
-          Manage Requests
-        </Link>
+        <Link to="/admin/requests">Manage Requests</Link>
 
-        <Link to="/admin/feedback">
-          Manage Feedback
-        </Link>
+        <Link to="/admin/feedback">Manage Feedback</Link>
 
         <Link to="/admin/projects" className="active">
           Manage Projects
@@ -339,8 +342,13 @@ function ManageProjects() {
 
                       <img
                         key={index}
-                        src={`http://localhost:8080${path}`}
-                        alt={project.title}
+                        src={getImageUrl(path)}
+                        alt={`${project.title} - ${index + 1}`}
+                        loading="lazy"
+                        onError={(e) => {
+                          console.error("Image loading failed:", e.target.src);
+                          e.target.style.visibility = "hidden";
+                        }}
                       />
 
                     ))}
